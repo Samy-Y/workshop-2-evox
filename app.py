@@ -11,6 +11,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    send_from_directory,
     session,
 )
 
@@ -141,6 +142,14 @@ def create_app(test_config=None):
     @app.route("/data/")
     def presenter_data_page_slash():
         return redirect("../data", code=302)
+
+    @app.route("/favicon.ico")
+    def favicon():
+        return send_from_directory(
+            os.path.join(app.static_folder, "assets"),
+            "favicon.ico",
+            mimetype="image/x-icon",
+        )
 
     # ------------------------------------------------------------------
     # Auth Helpers
