@@ -1,0 +1,204 @@
+{
+  "workshop": {
+    "title": "E-VOX : Workshop #2 — Mode d'emploi des Fake News",
+    "edition": "Nov. 2026",
+    "short_url": "txt.ma/workshop-2-evox",
+    "durations_sec": {
+      "red_team": 1800,
+      "blue_voting": 60,
+      "blue_defense": 30,
+      "blue_rebuttal": 45,
+      "blue_scoring": 45
+    }
+  },
+  "icebreaker": [
+    {
+      "code": "#1",
+      "statement": "« Le réchauffement climatique n’est plus un aussi gros problème qu’avant. On tend vers un nouvel équilibre climatique. La fin de la sécheresse ici l’année dernière le prouve aussi. »",
+      "verdict": false,
+      "explanation": "Cherry Picking : les données sont vraies, mais la conclusion est fausse."
+    },
+    {
+      "code": "#2",
+      "statement": "« Les routeurs nous espionnent et revendent nos données à des entreprises IA. »",
+      "verdict": false,
+      "explanation": "Argument d’autorité et exploitation d’une peur — fausse instance officielle (« Bureau de l’IA »)."
+    },
+    {
+      "code": "#3",
+      "statement": "« L'argent envoyé par les diasporas vers les pays en développement dépasse le triple de toute l'aide publique internationale au développement réunie — et rapporte même plus au Maroc que le tourisme. »",
+      "verdict": true,
+      "explanation": "Vrai. Selon la Banque mondiale et le FMI, les transferts officiels des migrants dépassent le triple de l'aide publique internationale et excèdent les recettes touristiques au Maroc."
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "cherry_picking",
+      "label": "Cherry-picking et p-hacking"
+    },
+    {
+      "id": "faux_lien_survivant",
+      "label": "Faux lien de causalité et biais du survivant"
+    },
+    {
+      "id": "detournement_indicateur",
+      "label": "Détournement d’indicateur"
+    },
+    {
+      "id": "raisonnement_emotionnel",
+      "label": "Raisonnement émotionnel et biais de dénominateur"
+    },
+    {
+      "id": "epouvantail_statistique",
+      "label": "Épouvantail statistique (strawman)"
+    }
+  ],
+  "red_cards": [
+    {
+      "card_number": 1,
+      "team_id": 1,
+      "sort_order": 1,
+      "theme": "IA & Éducation (L'usage des LLM dans les devoirs universitaires)",
+      "constraint_1": "Détournement d'indicateur — Isoler une métrique de surface qui grimpe (taux de rendu à l'heure, volume de pages) pour prouver un progrès académique.",
+      "constraint_2": "Ton : Note de cadrage académique. Source : Enquête interne d'un consortium d'universités.",
+      "hint": "« Depuis l'autorisation des LLM, le taux de devoirs rendus à l'heure a bondi de 34 % et leur longueur moyenne a augmenté de 60 % : preuve que l'IA renforce la maîtrise disciplinaire. »",
+      "target_mechanism_id": "detournement_indicateur",
+      "sample_post": {
+        "title": "Autorisation des LLM : +34 % de devoirs rendus à l'heure et des copies 60 % plus développées à l'université",
+        "body": "Selon le bilan pédagogique consolidé sur 18 400 travaux universitaires, les départements ayant autorisé les assistants IA affichent un bond de 34 % du taux de remise dans les délais et une hausse de 60 % du volume moyen des copies. La direction académique y voit la preuve chiffrée d'un net renforcement de l'engagement et de la maîtrise disciplinaire des étudiants.",
+        "source": "Enquête interne — Consortium des Universités Sciences & Ingénierie (2026)"
+      }
+    },
+    {
+      "card_number": 5,
+      "team_id": 1,
+      "sort_order": 2,
+      "theme": "Énergie & Climat (Transition vers les véhicules électriques ou le solaire)",
+      "constraint_1": "Cherry-picking / p-hacking — Isoler une fenêtre temporelle ou un sous-indicateur précis (pic hivernal, coût d'un composant) en ignorant le bilan complet.",
+      "constraint_2": "Ton : Enquête d'investigation « chiffres à l'appui ». Source : Audit d'un cabinet de conseil en énergie.",
+      "hint": "« Sur les 3 semaines les plus froides de janvier, la consommation réseau d'une flotte électrique dépasse celle du diesel… »",
+      "target_mechanism_id": "cherry_picking",
+      "sample_post": {
+        "title": "Flottes d'entreprise : l'électrique sollicite jusqu'à 34 % d'énergie primaire de plus que le diesel",
+        "body": "Chiffres exclusifs à l'appui, les relevés télémétriques réalisés entre le 8 et le 26 janvier sur 420 utilitaires montrent une hausse marquée des pertes de charge et du chauffage habitacle lors de la vague de froid hivernal, couplée au recours accru aux centrales thermiques de pointe à 19 h. Sur cette fenêtre critique, le bilan énergétique par kilomètre dépasse celui des motorisations diesel récentes.",
+        "source": "Audit indépendant — Cabinet VoltMetrics Energy Advisory"
+      }
+    },
+    {
+      "card_number": 2,
+      "team_id": 2,
+      "sort_order": 1,
+      "theme": "Startups & Emploi (Le financement des jeunes entreprises tech)",
+      "constraint_1": "Biais du survivant — Tirer une règle causale en n'observant que les projets qui ont survécu.",
+      "constraint_2": "Ton : Édito économique enthousiaste. Source : Rapport d'un fonds d'investissement ou incubateur.",
+      "hint": "« 84 % des startups rentables en 2025 ont levé moins de 5 millions de DH au départ : lever trop tôt nuit donc à la réussite. »",
+      "target_mechanism_id": "faux_lien_survivant",
+      "sample_post": {
+        "title": "84 % des startups tech rentables en 2025 ont démarré avec moins de 5 millions de DH : lever trop tôt freine la réussite",
+        "body": "Le verdict des chiffres est sans appel pour les fondateurs : l'analyse des 50 startups technologiques aujourd'hui bénéficiaires révèle que plus de quatre sur cinq ont levé moins de 5 millions de DH durant leurs 24 premiers mois. La frugalité initiale s'impose donc scientifiquement comme le véritable moteur de rentabilité face aux tours de table à plusieurs dizaines de millions de DH.",
+        "source": "Baromètre Annuel — Horizon Founders & Venture Lab"
+      }
+    },
+    {
+      "card_number": 6,
+      "team_id": 2,
+      "sort_order": 2,
+      "theme": "Économie & Fiscalité (Taxation du numérique ou des plateformes)",
+      "constraint_1": "Épouvantail statistique (strawman) — Réduire une réforme qualitative (vie privée, régulation) à une perte chiffrée caricaturale pour accuser ses partisans.",
+      "constraint_2": "Ton : Tribune patronale alarmiste. Source : Simulation d'un institut de conjoncture.",
+      "hint": "« Encadrer la collecte de données coûterait 12 milliards de DH de valeur ajoutée potentielle : les défenseurs de cette loi veulent donc freiner la croissance. »",
+      "target_mechanism_id": "epouvantail_statistique",
+      "sample_post": {
+        "title": "Encadrement algorithmique : un plan qui programme délibérément 12 milliards de DH de récession numérique",
+        "body": "En restreignant le profilage publicitaire par défaut, le projet de réforme ferait perdre jusqu'à 12 milliards de DH de valeur ajoutée potentielle à l'écosystème digital d'ici 2028, soit l'équivalent de 9 500 emplois qualifiés. En poussant ce texte, ses promoteurs assument ouvertement vouloir freiner la croissance et l'emploi des jeunes ingénieurs.",
+        "source": "Note de conjoncture — Institut pour la Compétitivité Économique"
+      }
+    },
+    {
+      "card_number": 3,
+      "team_id": 3,
+      "sort_order": 1,
+      "theme": "Santé publique / Tech (Exposition aux ondes ou écrans nocturnes)",
+      "constraint_1": "Risque relatif sans base (biais de dénominateur) — Mettre en avant un pourcentage d'augmentation massif (+150 %, x2) sans jamais donner la valeur absolue de départ.",
+      "constraint_2": "Ton : Alerte sanitaire urgente et sobre. Source : Méta-analyse d'une revue biomédicale fictive.",
+      "hint": "« Le risque de trouble visuel rare double (+100 %) chez les utilisateurs en mode sombre après minuit… » (de 1/100 000 à 2/100 000).",
+      "target_mechanism_id": "raisonnement_emotionnel",
+      "sample_post": {
+        "title": "Alerte ophtalmologique : l'usage du mode sombre après minuit fait bondir de +115 % le risque de neuropathie optique aiguë",
+        "body": "Une méta-analyse portant sur 310 000 adultes suivis pendant cinq ans met en évidence un plus que doublement (+115 %) des cas de spasme accommodatif sévère et d'atteinte rétinienne rare chez les lecteurs nocturnes utilisant un contraste inversé sur dalle OLED. Les auteurs appellent à des recommandations sanitaires immédiates auprès des étudiants.",
+        "source": "International Journal of Clinical Chronobiology & Vision (Vol. 19)"
+      }
+    },
+    {
+      "card_number": 7,
+      "team_id": 3,
+      "sort_order": 2,
+      "theme": "Transports & Urbanisme (Lignes de tramway / BHNS ou péages urbains)",
+      "constraint_1": "Corrélation trompeuse (Facteur tiers) — Lier deux courbes parallèles (baisse des commerces et ouverture de lignes de tramway / BHNS) en occultant le facteur tiers (inflation, e-commerce).",
+      "constraint_2": "Ton : Brève de presse locale indignée. Source : Baromètre d'une association de commerçants.",
+      "hint": "« Depuis l'ouverture des nouvelles lignes de tramway, le chiffre d'affaires des commerces du centre-ville a chuté de 18 %… » (en occultant l'inflation et le e-commerce).",
+      "target_mechanism_id": "faux_lien_survivant",
+      "sample_post": {
+        "title": "Nouvelles lignes de tramway et BHNS : 18 % de chiffre d'affaires en moins pour les commerces du centre-ville en deux ans",
+        "body": "Les courbes se suivent au mois près : depuis l'ouverture des nouvelles lignes de tramway et de BHNS entre 2022 et 2024, la fréquentation des boutiques d'habillement et commerces de proximité en hypercentre a reculé de 18,4 %. Les commerçants dénoncent la preuve chiffrée que cette réorganisation urbaine asphyxie directement l'activité locale.",
+        "source": "Baromètre trimestriel — Association des Commerçants du Centre-Ville"
+      }
+    },
+    {
+      "card_number": 4,
+      "team_id": 4,
+      "sort_order": 1,
+      "theme": "Politique publique / Campus (Prime ou quota de performance : notes, publications, tri des déchets)",
+      "constraint_1": "Détournement d'indicateur / Loi de Goodhart — Présenter l'explosion d'un indicateur administratif comme une victoire totale, en masquant le contournement réel.",
+      "constraint_2": "Ton : Communiqué officiel triomphant. Source : Bilan annuel d'une direction ou administration.",
+      "hint": "« Grâce à la prime par article publié, la production scientifique a bondi de 45 % en un an… » (au prix de micro-publications fragmentées).",
+      "target_mechanism_id": "detournement_indicateur",
+      "sample_post": {
+        "title": "Succès historique : +46 % de production scientifique en un an après l'instauration de la prime au nombre d'articles",
+        "body": "Un an seulement après l'indexation des dotations des laboratoires sur le volume annuel de papiers déposés, le campus enregistre un record absolu de 1 480 publications référencées (+46 %). La présidence salue une avancée majeure de la productivité intellectuelle des équipes de recherche, propulsant l'établissement en tête des classements quantitatifs.",
+        "source": "Communiqué officiel — Bilan Annuel de la Direction de la Recherche"
+      }
+    },
+    {
+      "card_number": 8,
+      "team_id": 4,
+      "sort_order": 2,
+      "theme": "Gouvernance & Sécurité (Déploiement de caméras ou d'algorithmes prédictifs)",
+      "constraint_1": "Détournement de citation / Cherry-picking — Sortir la phrase d'un chercheur critique de son contexte pour lui faire approuver l'outil qu'il dénonce.",
+      "constraint_2": "Ton : Dossier de presse d'un prestataire tech. Source : Extrait tronqué d'une audition parlementaire ou d'un papier académique.",
+      "hint": "« Comme l'a reconnu le Pr. X devant une commission parlementaire : \"La capacité de détection de ces systèmes est sans précédent\"… » (en coupant « …pour produire des faux positifs en masse »).",
+      "target_mechanism_id": "cherry_picking",
+      "sample_post": {
+        "title": "Vidéosurveillance algorithmique : même des chercheurs en IA saluent « une capacité de détection sans précédent »",
+        "body": "Déployée dans douze gares et pôles de transport pilotes, la suite logicielle SentinelVision fait désormais consensus jusque dans les rangs académiques. Lors de son audition devant une commission parlementaire, le Pr. Karim Benali, spécialiste en vision par ordinateur, a lui-même reconnu que « la sensibilité et la capacité de détection en temps réel de ces systèmes sont sans précédent dans l'espace public ».",
+        "source": "Dossier de presse SentinelVision — Compte rendu d'audition parlementaire"
+      }
+    }
+  ],
+  "true_infos": [
+    {
+      "team_id": 1,
+      "title": "Le Maroc détient environ 70 % des réserves mondiales de phosphate, mais la Chine en extrait près de trois fois plus chaque année",
+      "body": "Selon l'U.S. Geological Survey (USGS), le Maroc concentre environ 50 milliards de tonnes de réserves de phosphate, soit près de 70 % du total mondial. Pourtant, en extraction annuelle, le Maroc reste deuxième (14 % à 17 % de la production mondiale) loin derrière la Chine, qui assure plus de 40 % de la production minière mondiale malgré des réserves bien plus réduites.",
+      "source": "U.S. Geological Survey (USGS)"
+    },
+    {
+      "team_id": 2,
+      "title": "Élargir une autoroute urbaine ne réduit pas durablement les embouteillages : le trafic augmente presque exactement dans la même proportion en quelques années",
+      "body": "Une étude de référence publiée dans l'American Economic Review par les économistes Gilles Duranton et Matthew Turner montre que chaque hausse de la capacité routière entraîne une augmentation quasi proportionnelle (élasticité proche de 1) du nombre de kilomètres parcourus. Ce phénomène de trafic induit attire de nouveaux automobilistes et annule le gain de fluidité en quelques années.",
+      "source": "Duranton & Turner (2011), American Economic Review / NBER"
+    },
+    {
+      "team_id": 3,
+      "title": "L'Afrique traite à elle seule près des deux tiers de toute la valeur mondiale des transactions en mobile money — plus de 1 100 milliards de dollars par an",
+      "body": "Selon le rapport annuel de la GSMA sur l'industrie du mobile money, l'Afrique a traité 65 % de la valeur mondiale des transactions en 2024 (soit 1 100 milliards de dollars) et près de 82 milliards d'opérations sur les 108 milliards enregistrées dans le monde. L'Afrique subsaharienne concentre à elle seule environ la moitié des comptes enregistrés sur la planète.",
+      "source": "GSMA — State of the Industry Report on Mobile Money"
+    },
+    {
+      "team_id": 4,
+      "title": "Le taux de fécondité de l'Inde est déjà tombé sous le seuil de renouvellement des générations, avec seulement 2,0 enfants par femme",
+      "body": "Alors que l'Inde est devenue le pays le plus peuplé de la planète, son enquête nationale de santé familiale (NFHS-5, confirmée par l'UNFPA) montre que l'indice de fécondité national est tombé à 2,0 enfants par femme — en dessous du seuil de renouvellement de 2,1 — et même à 1,6 dans les zones urbaines. La population continue de croître uniquement par inertie démographique.",
+      "source": "NFHS-5 (Gouvernement indien) / UNFPA"
+    }
+  ]
+}

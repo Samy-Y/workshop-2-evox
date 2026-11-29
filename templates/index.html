@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" class="player-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>E-VOX · Workshop #2 — Espace Équipe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/base.css">
+  <link rel="stylesheet" href="static/css/player.css">
+</head>
+<body class="player-body">
+  <div class="player-shell">
+    <header class="player-topbar">
+      <div id="player-logo"></div>
+      <div class="player-topbar-right">
+        <span id="player-team-pill" class="player-team-pill hidden"></span>
+        <span id="player-timer-pill" class="nb-timer player-timer-pill hidden">00:00</span>
+        <button id="player-audio-btn" type="button" class="audio-btn" data-show-label="0" aria-label="Son"></button>
+      </div>
+    </header>
+
+    <main id="player-main" class="player-main">
+      <div class="player-screen">
+        <p style="text-align:center; color:var(--ink-muted);">Connexion à l'atelier…</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+  <script src="static/js/common.js" defer></script>
+  <script src="static/js/audio.js" defer></script>
+  <script src="static/js/player.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Déposez ici vos 4 sons courts optionnels :
+# - phase.mp3
+# - vote.mp3
+# - timer_end.mp3
+# - reveal.mp3
+# Si les fichiers ne sont pas présents, AudioEngine bascule automatiquement sur Tone.js (notes douces type marimba/cloche).

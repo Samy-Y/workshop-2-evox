@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" class="stage-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-VOX · Workshop #2 — Projection Stage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/base.css">
+  <link rel="stylesheet" href="static/css/stage.css">
+</head>
+<body class="stage-body">
+  <div class="stage-shell">
+    <header class="stage-header">
+      <div class="stage-header-left">
+        <div id="stage-logo"></div>
+        <span id="stage-phase-badge" class="nb-badge nb-badge-dark stage-phase-badge">CHARGEMENT…</span>
+      </div>
+      <div class="stage-header-right">
+        <div id="stage-timer" class="nb-timer stage-timer hidden">00:00</div>
+        <button id="stage-audio-btn" type="button" class="audio-btn" data-show-label="1" aria-label="Son"></button>
+      </div>
+    </header>
+
+    <main id="stage-canvas" class="stage-canvas"></main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+  <script src="static/js/common.js" defer></script>
+  <script src="static/js/audio.js" defer></script>
+  <script src="static/js/stage.js" defer></script>
+</body>
+</html>

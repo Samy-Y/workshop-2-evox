@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" class="presenter-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-VOX · Workshop #2 — Régie Animateur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/base.css">
+  <link rel="stylesheet" href="static/css/presenter.css">
+</head>
+<body class="presenter-body">
+  <!-- PIN Authentication Gate -->
+  <div id="pres-auth-wrap" class="presenter-auth-wrap">
+    <form id="pres-pin-form" class="nb-card presenter-auth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div id="pres-logo-auth"></div>
+        <span class="nb-badge nb-badge-dark">Régie Privée</span>
+      </div>
+      <div>
+        <h1 style="font-size:1.4rem;">Accès Animateur</h1>
+        <p style="font-size:0.88rem; color:var(--ink-muted); margin-top:4px;">Workshop #2 — Mode d'emploi des Fake News</p>
+      </div>
+      <div>
+        <label class="nb-label" for="pres-pin-input">Code PIN Animateur</label>
+        <input id="pres-pin-input" class="nb-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Entrez le PIN (défaut dev : 2026)" required>
+      </div>
+      <button type="submit" class="nb-btn nb-btn-blue" style="width:100%;">Déverrouiller la régie</button>
+    </form>
+  </div>
+
+  <!-- Main Presenter Dashboard (100vh locked) -->
+  <div id="pres-app-wrap" class="presenter-shell hidden">
+    <header class="nb-card presenter-topbar">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+        <div id="pres-logo-top"></div>
+        <div id="pres-phase-nav" class="presenter-phase-nav">
+          <button type="button" class="phase-step-btn" data-phase="LOBBY">1. Lobby</button>
+          <button type="button" class="phase-step-btn" data-phase="ICEBREAKER">2. Brise-glace</button>
+          <button type="button" class="phase-step-btn" data-phase="RED_TEAM">3. Red Team</button>
+          <button type="button" class="phase-step-btn" data-phase="BLUE_TEAM">4. Blue Team</button>
+          <button type="button" class="phase-step-btn" data-phase="GRAND_REVEAL">5. Reveal</button>
+          <button type="button" class="phase-step-btn is-transition" data-phase="TRANSITION">⏸ Pause</button>
+          <button type="button" id="btn-toggle-data-editor" class="phase-step-btn is-data-btn">⚙ Données JSON</button>
+        </div>
+      </div>
+
+      <div class="presenter-timer-group">
+        <span id="pres-timer-display" class="nb-timer" style="font-size:1.08rem;">00:00</span>
+        <button id="btn-timer-start" type="button" class="nb-btn nb-btn-sm nb-btn-blue">Start</button>
+        <button id="btn-timer-pause" type="button" class="nb-btn nb-btn-sm nb-btn-subtle">Pause</button>
+        <button id="btn-timer-reset" type="button" class="nb-btn nb-btn-sm nb-btn-subtle">Reset</button>
+        <a href="stage" target="_blank" rel="noopener" class="nb-btn nb-btn-sm nb-btn-dark">/stage ↗</a>
+        <button id="btn-pres-logout" type="button" class="nb-btn nb-btn-sm nb-btn-subtle" title="Verrouiller">Quitter</button>
+      </div>
+    </header>
+
+    <div id="pres-grid" class="presenter-grid">
+      <!-- Active Phase Control Workspace (internal scroll only if needed) -->
+      <section id="pres-main-panel" class="nb-card presenter-panel-main"></section>
+
+      <!-- Live Scoreboard + Collapsible Test Tools -->
+      <aside id="pres-sidebar" class="presenter-sidebar">
+        <section class="nb-card presenter-panel-side">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:1rem;">Scores en direct</h3>
+            <span class="nb-badge nb-badge-subtle">Confidentiel</span>
+          </div>
+          <table class="pres-votes-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Équipe</th>
+                <th>Blue</th>
+                <th>Red</th>
+                <th>Oral</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="pres-score-body"></tbody>
+          </table>
+        </section>
+
+        <details class="test-tools-details">
+          <summary>
+            <span>Outils de test (Solo)</span>
+            <span class="nb-badge nb-badge-dark">Dev &amp; Dry-Run</span>
+          </summary>
+          <div class="test-tools-body">
+            <div class="test-tools-grid">
+              <button id="test-btn-5s" type="button" class="nb-btn nb-btn-sm nb-btn-subtle">Fin chrono (5 s)</button>
+              <button id="test-btn-skip" type="button" class="nb-btn nb-btn-sm nb-btn-subtle">Passer l'étape</button>
+            </div>
+            <button id="test-btn-autofill" type="button" class="nb-btn nb-btn-sm nb-btn-yellow" style="width:100%;">Auto-remplir posts manquants</button>
+            <button id="test-btn-simvotes" type="button" class="nb-btn nb-btn-sm nb-btn-subtle" style="width:100%;">Simuler votes aléatoires (étape)</button>
+            <button id="test-btn-reset" type="button" class="nb-btn nb-btn-sm nb-btn-red" style="width:100%;">Réinitialiser la session</button>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="pres-modal-root" class="hidden"></div>
+
+  <script src="static/js/common.js" defer></script>
+  <script src="static/js/presenter.js" defer></script>
+</body>
+</html>

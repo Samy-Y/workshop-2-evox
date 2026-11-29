@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+workshop.db
+workshop.db-wal
+workshop.db-shm
+.env
