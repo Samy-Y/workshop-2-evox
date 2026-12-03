@@ -92,6 +92,20 @@ def format_members_bullet(members_list):
     return " • ".join(members_list)
 
 
+def parse_raw_facts(raw_val):
+    if not raw_val:
+        return []
+    if isinstance(raw_val, list):
+        items = raw_val
+    else:
+        try:
+            parsed = json.loads(str(raw_val))
+            items = parsed if isinstance(parsed, list) else []
+        except ValueError:
+            items = []
+    return [str(x).strip() for x in items if str(x or "").strip()]
+
+
 def create_app(test_config=None):
     app = Flask(__name__, static_folder="static", template_folder="templates")
     app.config["JSON_AS_ASCII"] = False
@@ -822,6 +836,7 @@ def create_app(test_config=None):
                                 "constraint_1": r["constraint_1"],
                                 "constraint_2": r["constraint_2"],
                                 "hint": r["hint"],
+                                "raw_facts": parse_raw_facts(r["raw_facts"]),
                                 "target_mechanism_id": r["target_mechanism_id"],
                                 "target_mechanism_label": r["target_mechanism_label"],
                                 "submitted": bool(r["submitted"]),
@@ -1029,7 +1044,7 @@ def create_app(test_config=None):
             my_cards_rows = conn.execute(
                 """
                 SELECT rc.card_number, rc.sort_order, rc.theme,
-                       rc.constraint_1, rc.constraint_2, rc.hint,
+                       rc.constraint_1, rc.constraint_2, rc.hint, rc.raw_facts,
                        rs.title, rs.body, rs.source, rs.submitted
                 FROM red_cards rc
                 JOIN red_submissions rs ON rs.card_number = rc.card_number
@@ -1052,6 +1067,7 @@ def create_app(test_config=None):
                         "constraint_1": c["constraint_1"],
                         "constraint_2": c["constraint_2"],
                         "hint": c["hint"],
+                        "raw_facts": parse_raw_facts(c["raw_facts"]),
                         "submission": {
                             "title": c["title"],
                             "body": c["body"],
@@ -2095,6 +2111,7 @@ def create_app(test_config=None):
             sp = c.get("sample_post") or {}
             if not isinstance(sp, dict):
                 return None, f"Carte #{cnum} : sample_post invalide."
+            raw_facts = parse_raw_facts(c.get("raw_facts"))
             norm_cards.append(
                 {
                     "card_number": cnum,
@@ -2104,6 +2121,7 @@ def create_app(test_config=None):
                     "constraint_1": str(c.get("constraint_1") or "").strip(),
                     "constraint_2": str(c.get("constraint_2") or "").strip(),
                     "hint": str(c.get("hint") or "").strip(),
+                    "raw_facts": raw_facts,
                     "target_mechanism_id": tmech,
                     "sample_post": {
                         "title": str(sp.get("title") or "").strip(),

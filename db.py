@@ -74,6 +74,7 @@ CREATE TABLE IF NOT EXISTS red_cards (
     constraint_1 TEXT NOT NULL,
     constraint_2 TEXT NOT NULL,
     hint TEXT NOT NULL,
+    raw_facts TEXT NOT NULL DEFAULT '[]',
     target_mechanism_id TEXT NOT NULL,
     sample_title TEXT NOT NULL,
     sample_body TEXT NOT NULL,
@@ -194,13 +195,14 @@ def sync_reference_tables(conn, data):
     conn.execute("DELETE FROM red_cards")
     for card in data["red_cards"]:
         sample = card["sample_post"]
+        raw_facts_json = json.dumps(card.get("raw_facts") or [], ensure_ascii=False)
         conn.execute(
             """
             INSERT INTO red_cards (
                 card_number, team_id, sort_order, theme,
-                constraint_1, constraint_2, hint, target_mechanism_id,
+                constraint_1, constraint_2, hint, raw_facts, target_mechanism_id,
                 sample_title, sample_body, sample_source
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 card["card_number"],
@@ -210,6 +212,7 @@ def sync_reference_tables(conn, data):
                 card["constraint_1"],
                 card["constraint_2"],
                 card["hint"],
+                raw_facts_json,
                 card["target_mechanism_id"],
                 sample["title"],
                 sample["body"],
@@ -293,6 +296,11 @@ def _migrate_existing_schema(conn):
     if "transition_label" not in cols:
         conn.execute(
             "ALTER TABLE workshop_state ADD COLUMN transition_label TEXT NOT NULL DEFAULT ''"
+        )
+    card_cols = {r["name"] for r in conn.execute("PRAGMA table_info(red_cards)").fetchall()}
+    if "raw_facts" not in card_cols:
+        conn.execute(
+            "ALTER TABLE red_cards ADD COLUMN raw_facts TEXT NOT NULL DEFAULT '[]'"
         )
 
 

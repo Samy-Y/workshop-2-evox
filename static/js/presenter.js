@@ -1356,6 +1356,8 @@
             })
             .join("");
           var sp = c.sample_post || {};
+          if (!Array.isArray(c.raw_facts)) c.raw_facts = [];
+          var rf = c.raw_facts;
           return (
             '<div class="data-item-card">' +
             '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">' +
@@ -1398,6 +1400,18 @@
             '.hint">' +
             esc(c.hint) +
             "</textarea></div>" +
+            '<div class="data-form-grid">' +
+            '<div><label class="nb-label">Chiffre réel #1</label><textarea class="nb-textarea" rows="3" data-jpath="red_cards.' +
+            i +
+            '.raw_facts.0">' +
+            esc(rf[0] || "") +
+            "</textarea></div>" +
+            '<div><label class="nb-label">Chiffre réel #2</label><textarea class="nb-textarea" rows="3" data-jpath="red_cards.' +
+            i +
+            '.raw_facts.1">' +
+            esc(rf[1] || "") +
+            "</textarea></div>" +
+            "</div>" +
             '<details style="border:1.5px dashed #000; border-radius:4px; padding:8px 10px; background:#fff;">' +
             '<summary style="font-family:var(--font-display); font-weight:700; cursor:pointer; font-size:0.86rem;">Exemple auto-rempli (sample_post)</summary>' +
             '<div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">' +

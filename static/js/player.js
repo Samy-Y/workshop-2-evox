@@ -584,6 +584,19 @@
       } else {
         var draft = getDraft(card.card_number, card.submission);
         var isSub = card.submission && card.submission.submitted;
+        var rawFacts = Array.isArray(card.raw_facts) ? card.raw_facts : [];
+        var factsHtml = rawFacts.length
+          ? '<details class="red-facts-details">' +
+            "<summary>Chiffres réels à détourner</summary>" +
+            '<ul class="red-facts-list">' +
+            rawFacts
+              .map(function (fact) {
+                return "<li>" + esc(fact) + "</li>";
+              })
+              .join("") +
+            "</ul>" +
+            "</details>"
+          : "";
         bodyHtml =
           '<div class="red-scroll-zone">' +
           '<div class="nb-card red-mission-card">' +
@@ -606,6 +619,7 @@
           '<div class="red-constraint"><strong>2.</strong> ' +
           esc(card.constraint_2) +
           "</div>" +
+          factsHtml +
           '<details class="red-hint-details">' +
           "<summary>Voir la piste d'amorce</summary>" +
           "<p>" +

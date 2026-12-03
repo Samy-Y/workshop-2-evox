@@ -62,6 +62,10 @@
       "constraint_1": "Détournement d'indicateur — Isoler une métrique de surface qui grimpe (taux de rendu à l'heure, volume de pages) pour prouver un progrès académique.",
       "constraint_2": "Ton : Note de cadrage académique. Source : Enquête interne d'un consortium d'universités.",
       "hint": "« Depuis l'autorisation des LLM, le taux de devoirs rendus à l'heure a bondi de 34 % et leur longueur moyenne a augmenté de 60 % : preuve que l'IA renforce la maîtrise disciplinaire. »",
+      "raw_facts": [
+        "Étude Wharton (PNAS, 2025, ~1 000 lycéens en maths) : +48 % d'exercices d'entraînement réussis avec ChatGPT, mais -17 % à l'examen final sans IA.",
+        "Étude MIT (Science, 2023) : -40 % de temps de rédaction et +18 % de qualité perçue sur des tâches professionnelles avec ChatGPT."
+      ],
       "target_mechanism_id": "detournement_indicateur",
       "sample_post": {
         "title": "Autorisation des LLM : +34 % de devoirs rendus à l'heure et des copies 60 % plus développées à l'université",
@@ -77,6 +81,10 @@
       "constraint_1": "Cherry-picking / p-hacking — Isoler une fenêtre temporelle ou un sous-indicateur précis (pic hivernal, coût d'un composant) en ignorant le bilan complet.",
       "constraint_2": "Ton : Enquête d'investigation « chiffres à l'appui ». Source : Audit d'un cabinet de conseil en énergie.",
       "hint": "« Sur les 3 semaines les plus froides de janvier, la consommation réseau d'une flotte électrique dépasse celle du diesel… »",
+      "raw_facts": [
+        "Tests AAA : à -7 °C avec le chauffage allumé, l'autonomie moyenne d'une voiture électrique chute de 41 % (et de 17 % à 35 °C avec la climatisation).",
+        "Bilan AIE : une électrique démarre avec une dette carbone de fabrication supérieure à une thermique (batterie), remboursée seulement après ~2 ans de conduite (au final -54 % de CO₂ sur 15 ans : 25 t vs 54,1 t)."
+      ],
       "target_mechanism_id": "cherry_picking",
       "sample_post": {
         "title": "Flottes d'entreprise : l'électrique sollicite jusqu'à 34 % d'énergie primaire de plus que le diesel",
@@ -92,6 +100,10 @@
       "constraint_1": "Biais du survivant — Tirer une règle causale en n'observant que les projets qui ont survécu.",
       "constraint_2": "Ton : Édito économique enthousiaste. Source : Rapport d'un fonds d'investissement ou incubateur.",
       "hint": "« 84 % des startups rentables en 2025 ont levé moins de 5 millions de DH au départ : lever trop tôt nuit donc à la réussite. »",
+      "raw_facts": [
+        "Rapports Capchase & SaaS Capital (2026) : 49 % des startups SaaS early-stage sont autofinancées (bootstrapped) ; celles atteignant 3 à 20 M$ de revenus ont une rétention nette médiane de 103 % (+42,3 %/an pour le top 10 %).",
+        "U.S. Bureau of Labor Statistics & CB Insights : 49,4 % des nouvelles entreprises ferment dans les 5 ans et 65,3 % dans les 10 ans ; 1re cause d'échec : le manque de trésorerie (82 %)."
+      ],
       "target_mechanism_id": "faux_lien_survivant",
       "sample_post": {
         "title": "84 % des startups tech rentables en 2025 ont démarré avec moins de 5 millions de DH : lever trop tôt freine la réussite",
@@ -107,6 +119,10 @@
       "constraint_1": "Épouvantail statistique (strawman) — Réduire une réforme qualitative (vie privée, régulation) à une perte chiffrée caricaturale pour accuser ses partisans.",
       "constraint_2": "Ton : Tribune patronale alarmiste. Source : Simulation d'un institut de conjoncture.",
       "hint": "« Encadrer la collecte de données coûterait 12 milliards de DH de valeur ajoutée potentielle : les défenseurs de cette loi veulent donc freiner la croissance. »",
+      "raw_facts": [
+        "Stratégie Maroc Digital 2030 / Maroc IA 2030 : objectif de 100 milliards de DH de contribution au PIB national, 240 000 emplois (dont 50 000 liés à l'IA) et 3 000 startups.",
+        "CMI (2024) : 90 milliards de DH de paiements électroniques traités au Maroc sur l'année, dont 44 millions de transactions e-commerce."
+      ],
       "target_mechanism_id": "epouvantail_statistique",
       "sample_post": {
         "title": "Encadrement algorithmique : un plan qui programme délibérément 12 milliards de DH de récession numérique",
@@ -122,6 +138,10 @@
       "constraint_1": "Risque relatif sans base (biais de dénominateur) — Mettre en avant un pourcentage d'augmentation massif (+150 %, x2) sans jamais donner la valeur absolue de départ.",
       "constraint_2": "Ton : Alerte sanitaire urgente et sobre. Source : Méta-analyse d'une revue biomédicale fictive.",
       "hint": "« Le risque de trouble visuel rare double (+100 %) chez les utilisateurs en mode sombre après minuit… » (de 1/100 000 à 2/100 000).",
+      "raw_facts": [
+        "Expérience Harvard : 6,5 heures d'exposition continue à la lumière bleue suppriment la mélatonine 2× plus longtemps que la lumière verte et décalent l'horloge biologique de 3 h — mais une revue Cochrane (2023, 17 essais) juge l'effet réel des filtres/mode nuit faible ou incertain.",
+        "Enquête 2025 (>45 000 étudiants) : chaque heure d'écran au lit est associée à +59 % de risque relatif de symptômes d'insomnie (taux de base absolu non précisé)."
+      ],
       "target_mechanism_id": "raisonnement_emotionnel",
       "sample_post": {
         "title": "Alerte ophtalmologique : l'usage du mode sombre après minuit fait bondir de +115 % le risque de neuropathie optique aiguë",
@@ -137,6 +157,10 @@
       "constraint_1": "Corrélation trompeuse (Facteur tiers) — Lier deux courbes parallèles (baisse des commerces et ouverture de lignes de tramway / BHNS) en occultant le facteur tiers (inflation, e-commerce).",
       "constraint_2": "Ton : Brève de presse locale indignée. Source : Baromètre d'une association de commerçants.",
       "hint": "« Depuis l'ouverture des nouvelles lignes de tramway, le chiffre d'affaires des commerces du centre-ville a chuté de 18 %… » (en occultant l'inflation et le e-commerce).",
+      "raw_facts": [
+        "Étude Placer.ai (2025) sur les centres-villes : fréquentation commerciale à -11,7 % vs 2019 et -16,3 % à -17,3 % du lundi au jeudi, mais quasi normale le week-end (-2,8 % le samedi) à cause du télétravail.",
+        "Sur la même période 2020–2025, de nombreuses métropoles ont déployé des zones piétonnes ou nouvelles lignes de tramway/BHNS (ex. +26,5 km de lignes T3/T4 à Casablanca en septembre 2024)."
+      ],
       "target_mechanism_id": "faux_lien_survivant",
       "sample_post": {
         "title": "Nouvelles lignes de tramway et BHNS : 18 % de chiffre d'affaires en moins pour les commerces du centre-ville en deux ans",
@@ -152,6 +176,10 @@
       "constraint_1": "Détournement d'indicateur / Loi de Goodhart — Présenter l'explosion d'un indicateur administratif comme une victoire totale, en masquant le contournement réel.",
       "constraint_2": "Ton : Communiqué officiel triomphant. Source : Bilan annuel d'une direction ou administration.",
       "hint": "« Grâce à la prime par article publié, la production scientifique a bondi de 45 % en un an… » (au prix de micro-publications fragmentées).",
+      "raw_facts": [
+        "Hanson et al. (Quantitative Science Studies, 2024) : les articles scientifiques indexés (Scopus/Web of Science) ont bondi de 1,92 million/an en 2016 à 2,82 millions/an en 2022 (+47 % en 6 ans), sans hausse équivalente du nombre de chercheurs.",
+        "Nature (2023) : plus de 10 000 articles scientifiques rétractés sur la seule année 2023 (record mondial, dont ~8 000 liés à des numéros spéciaux et paper mills)."
+      ],
       "target_mechanism_id": "detournement_indicateur",
       "sample_post": {
         "title": "Succès historique : +46 % de production scientifique en un an après l'instauration de la prime au nombre d'articles",
@@ -167,6 +195,10 @@
       "constraint_1": "Détournement de citation / Cherry-picking — Sortir la phrase d'un chercheur critique de son contexte pour lui faire approuver l'outil qu'il dénonce.",
       "constraint_2": "Ton : Dossier de presse d'un prestataire tech. Source : Extrait tronqué d'une audition parlementaire ou d'un papier académique.",
       "hint": "« Comme l'a reconnu le Pr. X devant une commission parlementaire : \"La capacité de détection de ces systèmes est sans précédent\"… » (en coupant « …pour produire des faux positifs en masse »).",
+      "raw_facts": [
+        "Test Amazon (850 000 images, seuil 99 %) : zéro faux positif sur photos officielles ; rapport NISTIR 8280 (189 algorithmes, 18,27 M d'images) : « les algorithmes les plus équitables figurent aussi parmi les plus précis ».",
+        "Contexte coupé dans ce même rapport NIST : pour la majorité des algorithmes testés, les faux positifs varient d'un facteur 10 à 100× selon le groupe démographique, et explosent en recherche 1:N dans la foule."
+      ],
       "target_mechanism_id": "cherry_picking",
       "sample_post": {
         "title": "Vidéosurveillance algorithmique : même des chercheurs en IA saluent « une capacité de détection sans précédent »",

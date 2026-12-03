@@ -349,6 +349,30 @@ body.player-body {
   font-style: italic;
 }
 
+.red-facts-details {
+  border: 1.5px solid #000;
+  border-radius: 4px;
+  padding: 7px 10px;
+  background: var(--blue-soft);
+  font-size: 0.82rem;
+}
+
+.red-facts-details summary {
+  font-family: var(--font-display);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.red-facts-list {
+  margin: 6px 0 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1.38;
+}
+
 .red-form-card {
   padding: 14px;
   display: flex;
